@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #030308;
+  --color-void: #030308;
+  --color-abyss: #060b16;
+  --color-cyan: #00e5ff;
+  --color-violet: #8b7bff;
+  --color-mist: #e8ecf4;
+  --font-sans: var(--font-geist-sans), var(--font-general-sans), sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-satoshi), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+:root {
+  --background: #030308;
+  --foreground: #e8ecf4;
+}
+
+* {
+  cursor: none;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.25);
+  color: #fff;
+}
+
+/* ---------- fixed WebGL canvas ---------- */
+.canvas-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- content layer ---------- */
+.content-layer {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+.content-layer a,
+.content-layer button {
+  pointer-events: auto;
+}
+
+/* ---------- text glow utilities ---------- */
+.glow-cyan {
+  text-shadow: 0 0 24px rgba(0, 229, 255, 0.55), 0 0 80px rgba(0, 229, 255, 0.2);
+}
+.glow-violet {
+  text-shadow: 0 0 24px rgba(139, 123, 255, 0.55), 0 0 90px rgba(139, 123, 255, 0.22);
+}
+.glow-white {
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.4);
+}
+
+.stroke-text {
+  -webkit-text-stroke: 1px rgba(232, 236, 244, 0.35);
+  color: transparent;
+}
+
+/* ---------- reveal primitives ---------- */
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---------- grain + vignette overlays ---------- */
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.6s steps(4) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 3%); }
+  50% { transform: translate(3%, -2%); }
+  75% { transform: translate(-3%, -3%); }
+}
+
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 4, 0.75) 100%);
+}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay { animation: none; }
+}
