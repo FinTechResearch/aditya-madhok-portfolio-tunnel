@@ -13,9 +13,10 @@ export function BibleSection() {
     <Section id="bible">
       <div className="flex flex-col items-center text-center">
         <p className="font-mono text-[11px] tracking-[0.5em] text-[#ffe9c4]/70">06 · THE ANCHOR</p>
+        <h2 className="sr-only">The Anchor</h2>
         <motion.blockquote
-          initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ y: 30 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-20%" }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 max-w-3xl"
@@ -28,8 +29,8 @@ export function BibleSection() {
           </cite>
         </motion.blockquote>
         <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ y: 10 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.8, duration: 1 }}
           className="mt-10 max-w-xl text-sm leading-relaxed text-mist/55"
@@ -56,8 +57,8 @@ export function SkillsSection() {
           {SKILLS.map((s, i) => (
             <motion.span
               key={s}
-              initial={{ opacity: 0, scale: 0.6, filter: "blur(6px)" }}
-              whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+              initial={{ scale: 0.85 }}
+              whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className={`rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.2em] backdrop-blur-md ${
@@ -79,7 +80,15 @@ export function SkillsSection() {
 }
 
 import Magnetic from "@/components/Magnetic";
-import { TIMELINE, VISION, CONTACT, IDENTITY } from "@/lib/content";
+import { EmailIcon, GitHubIcon, LinkedInIcon, TopmateIcon } from "@/components/ui/icons";
+import { TIMELINE, VISION, CONTACT, IDENTITY, type ContactLink } from "@/lib/content";
+
+function ContactIcon({ icon, className }: { icon: ContactLink["icon"]; className?: string }) {
+  if (icon === "github") return <GitHubIcon className={className} />;
+  if (icon === "linkedin") return <LinkedInIcon className={className} />;
+  if (icon === "topmate") return <TopmateIcon className={className} />;
+  return <EmailIcon className={className} />;
+}
 
 /* ------------------------------------------------------------------ */
 /* 8 · TIMELINE                                                       */
@@ -97,8 +106,8 @@ export function TimelineSection() {
           {TIMELINE.map((m, i) => (
             <motion.div
               key={m.era}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ x: -30 }}
+              whileInView={{ x: 0 }}
               viewport={{ once: true, margin: "-18%" }}
               transition={{ duration: 0.8, delay: i * 0.05 }}
               className="relative pl-12"
@@ -132,8 +141,8 @@ export function VisionSection() {
           {VISION.lines.map((l, i) => (
             <motion.h2
               key={l}
-              initial={{ opacity: 0, y: 60, filter: "blur(12px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: "-15%" }}
               transition={{ duration: 1, delay: i * 0.18, ease: [0.16, 1, 0.3, 1] }}
               className={`font-display text-4xl font-bold tracking-tight md:text-6xl ${
@@ -145,8 +154,8 @@ export function VisionSection() {
           ))}
         </div>
         <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ y: 10 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 1, duration: 1.2 }}
           className="mt-12 max-w-2xl text-sm leading-relaxed text-mist/60 md:text-base"
@@ -162,6 +171,9 @@ export function VisionSection() {
 /* 10 · CONTACT                                                       */
 /* ------------------------------------------------------------------ */
 export function ContactSection() {
+  const featuredLinks = CONTACT.links.filter((l) => l.featured);
+  const secondaryLinks = CONTACT.links.filter((l) => !l.featured);
+
   return (
     <Section id="contact" height="180vh">
       <div className="flex flex-col items-center text-center">
@@ -170,8 +182,8 @@ export function ContactSection() {
           <SplitText text="LET'S BUILD" className="glow-cyan" stagger={0.05} />
         </h2>
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.7, duration: 0.8 }}
           className="mt-6 max-w-xl text-sm leading-relaxed text-mist/60 md:text-base"
@@ -179,32 +191,90 @@ export function ContactSection() {
           Have a problem worth fixing? SaaS, browser extensions, AI-native tools, or a one-off fix that needs to exist
           yesterday. If it&apos;s a gap, I&apos;ll close it.
         </motion.p>
-        <div className="mt-12 flex max-w-3xl flex-col items-stretch gap-3 md:flex-row md:flex-wrap md:justify-center">
-          {CONTACT.links.map((l, i) => (
+
+        {/* Featured: the two profiles that matter most. */}
+        <div className="mt-12 grid w-full max-w-2xl gap-4 sm:grid-cols-2">
+          {featuredLinks.map((l, i) => {
+            const violet = l.accent === "violet";
+            return (
+              <motion.div
+                key={l.href}
+                initial={{ scale: 0.92 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.8 + i * 0.1, duration: 0.6 }}
+              >
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${l.label} — ${l.sub}`}
+                  className={`group flex h-full items-center justify-between gap-4 rounded-2xl border px-6 py-5 backdrop-blur-md transition-all duration-300 ${
+                    violet
+                      ? "border-violet/30 bg-gradient-to-br from-violet/10 via-void/70 to-cyan/5 hover:border-violet/70 hover:shadow-[0_0_40px_rgba(139,123,255,0.3)]"
+                      : "border-cyan/30 bg-gradient-to-br from-cyan/10 via-void/70 to-violet/5 hover:border-cyan/70 hover:shadow-[0_0_40px_rgba(0,229,255,0.3)]"
+                  }`}
+                >
+                  <span className="flex items-center gap-4">
+                    <span
+                      className={`flex h-12 w-12 items-center justify-center rounded-full border bg-white/5 ${
+                        violet ? "border-violet/40 text-violet" : "border-cyan/40 text-cyan"
+                      }`}
+                    >
+                      <ContactIcon icon={l.icon} className="h-5 w-5" />
+                    </span>
+                    <span className="text-left">
+                      <span className="block font-mono text-sm tracking-[0.25em] text-white">{l.label}</span>
+                      <span className="mt-1 block font-mono text-[9px] tracking-[0.2em] text-mist/45">{l.sub}</span>
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className="text-lg text-mist/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white"
+                  >
+                    ↗
+                  </span>
+                </a>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Secondary: Topmate (side by side) and email. */}
+        <div className="mt-4 flex max-w-3xl flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+          {secondaryLinks.map((l, i) => (
             <motion.div
-              key={l.label}
-              initial={{ opacity: 0, scale: 0.85 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              key={l.href}
+              initial={{ scale: 0.9 }}
+              whileInView={{ scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.8 + i * 0.1, duration: 0.6 }}
+              transition={{ delay: 1 + i * 0.08, duration: 0.6 }}
             >
               <Magnetic>
                 <a
                   href={l.href}
                   target={l.href.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noreferrer"
-                  className="group flex items-center gap-4 rounded-full border border-cyan/25 bg-cyan/5 px-6 py-3 backdrop-blur-md transition-all duration-300 hover:border-cyan/70 hover:bg-cyan/10 hover:shadow-[0_0_35px_rgba(0,229,255,0.3)]"
+                  rel={l.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                  aria-label={`${l.label} — ${l.sub}`}
+                  className="group flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-6 py-3 backdrop-blur-md transition-all duration-300 hover:border-cyan/60 hover:bg-cyan/10 hover:shadow-[0_0_28px_rgba(0,229,255,0.22)]"
                 >
+                  <ContactIcon
+                    icon={l.icon}
+                    className="h-4 w-4 text-mist/50 transition-colors duration-300 group-hover:text-cyan"
+                  />
                   <span className="font-mono text-xs tracking-[0.25em] text-white">{l.label}</span>
-                  <span className="font-mono text-[9px] tracking-[0.2em] text-mist/40 group-hover:text-cyan/80">{l.sub}</span>
+                  <span className="font-mono text-[9px] tracking-[0.2em] text-mist/40 group-hover:text-cyan/80">
+                    {l.sub}
+                  </span>
                 </a>
               </Magnetic>
             </motion.div>
           ))}
         </div>
+
         <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ y: 8 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 1.4, duration: 1 }}
           className="mt-16 font-mono text-[10px] tracking-[0.4em] text-mist/35"

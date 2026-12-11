@@ -24,8 +24,8 @@ export default function SplitText({
           key={i}
           className="char"
           aria-hidden
-          initial={{ opacity: 0, y: "0.6em", filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ y: "0.5em" }}
+          whileInView={{ y: 0 }}
           viewport={{ once, margin: "-12% 0px" }}
           transition={{ duration: 0.7, delay: delay + i * stagger, ease: [0.16, 1, 0.3, 1] }}
         >

@@ -7,9 +7,9 @@
   --color-cyan: #00e5ff;
   --color-violet: #8b7bff;
   --color-mist: #e8ecf4;
-  --font-sans: var(--font-geist-sans), var(--font-general-sans), sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-satoshi), sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
@@ -107,7 +107,16 @@ body {
 /* ---------- scrollbar ---------- */
 ::-webkit-scrollbar { width: 0; height: 0; }
 
-/* ---------- reduced motion ---------- */
+/* ---------- reduced motion / no-JS fallbacks ---------- */
+/* Content must never be invisible just because an animation did not run. */
 @media (prefers-reduced-motion: reduce) {
   .grain-overlay { animation: none; }
+  [style*="opacity:0"] { opacity: 1 !important; }
+  [style*="filter:blur"] { filter: none !important; }
+  [style*="transform"] { transform: none !important; }
+}
+
+@media (scripting: none) {
+  [style*="opacity:0"] { opacity: 1 !important; }
+  [style*="filter:blur"] { filter: none !important; }
 }

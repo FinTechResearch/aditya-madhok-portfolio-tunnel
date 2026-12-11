@@ -1,0 +1,16 @@
+User-Agent: *
+Allow: /
+
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-SearchBot
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+Allow: /
+
+Host: https://aditya-madhok-portfolio-tunnel.vercel.app
+Sitemap: https://aditya-madhok-portfolio-tunnel.vercel.app/sitemap.xml

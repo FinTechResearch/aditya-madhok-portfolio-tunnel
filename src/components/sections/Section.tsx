@@ -20,7 +20,9 @@ export default function Section({
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 0.5, 1], [90, 0, -90]);
-  const opacity = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [0, 1, 1, 0]);
+  // Never drop to 0: below-the-fold content must stay indexable/visible
+  // for crawlers and users who do not trigger scroll animations.
+  const opacity = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [0.65, 1, 1, 0.65]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.94, 1, 0.96]);
 
   return (

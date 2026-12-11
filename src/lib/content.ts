@@ -1,3 +1,14 @@
+import { LINKS } from "@/lib/site";
+
+export type ContactLink = {
+  label: string;
+  href: string;
+  sub: string;
+  icon: "github" | "linkedin" | "topmate" | "email";
+  featured?: boolean;
+  accent?: "cyan" | "violet" | "neutral";
+};
+
 export type Project = {
   id: string;
   index: string;
@@ -12,8 +23,11 @@ export type Project = {
 
 export const IDENTITY = {
   name: "ADITYA MADHOK",
-  roles: ["AI ENGINEER", "AUTOMATION BUILDER", "SAAS MAKER"],
-  tagline: "I build the fix before someone else gets around to it.",
+  title: "PYTHON & WEB APPS",
+  tagline: "Building things for the web.",
+  roles: ["PYTHON", "SQLITE3", "WEB APPS"],
+  statement: "From ideas to working applications.",
+  motto: "LEARNING · BUILDING · INNOVATING",
   stats: [
     { value: "05", label: "TOOLS SHIPPED" },
     { value: "100%", label: "SELF-TAUGHT" },
@@ -126,15 +140,20 @@ export const VISION = {
   body: "I want to build SaaS products and browser extensions that put my skillset to work for people at scale \u2014 not just for the person sitting next to me with the same problem. AI-native products, built and shipped end to end, on my own, without waiting for a title to make it official.",
 };
 
-export const CONTACT = {
-  email: "adityamadhok2026@gmail.com",
+export const CONTACT: {
+  email: string;
+  phone: string;
+  links: ContactLink[];
+  outro: string;
+} = {
+  email: LINKS.email,
   phone: "+91 84292 54399",
   links: [
-    { label: "EMAIL", href: "mailto:adityamadhok2026@gmail.com", sub: "PRIMARY CHANNEL" },
-    { label: "CALENDLY", href: "https://calendly.com/aditya-madhok", sub: "30 MIN \u00b7 NO PITCH" },
-    { label: "GITHUB", href: "https://github.com/adityamadhok", sub: "THE CODE" },
-    { label: "LINKEDIN", href: "https://www.linkedin.com/in/aditya-madhok", sub: "THE RECORD" },
-    { label: "FIVERR", href: "https://www.fiverr.com/aditya_madhok", sub: "CUSTOM AI BUILDS" },
+    { label: "GITHUB", href: LINKS.github, sub: "THE CODE", icon: "github", featured: true, accent: "cyan" },
+    { label: "LINKEDIN", href: LINKS.linkedin, sub: "THE RECORD", icon: "linkedin", featured: true, accent: "violet" },
+    { label: "TOPMATE", href: LINKS.topmate, sub: "PROFILE", icon: "topmate" },
+    { label: "TOPMATE", href: LINKS.topmateBooking, sub: "BOOK A SESSION", icon: "topmate" },
+    { label: "EMAIL", href: `mailto:${LINKS.email}`, sub: "PRIMARY CHANNEL", icon: "email" },
   ],
   outro: "SHIP EARLY \u00b7 SHIP OFTEN \u00b7 SHIP YOURSELF",
 };
